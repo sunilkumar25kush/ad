@@ -273,131 +273,178 @@ html, body {
   padding: 0 100px;
 }
 
-/* SCENE 03: REAL TEMPLATES SHOWCASE (NO EMPTY SPACE) */
+/* SCENE 03: REAL TEMPLATES SHOWCASE (2x2 FULL-BLEED WIDESCREEN CARDS) */
 #sc3 {
   flex-direction: column;
   justify-content: center;
   align-items: center;
   background: var(--bg-cream);
-  padding: 40px 60px;
+  padding: 20px 60px;
 }
 
 .templates-showcase-grid {
-  width: 1800px;
+  width: 1780px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
-  margin-top: 36px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 18px;
   perspective: 1400px;
 }
 
 .real-template-card {
-  height: 520px;
+  height: 416px;
   background: #fff;
-  border-radius: 24px;
-  border: 1.5px solid var(--border-light);
+  border-radius: 22px;
+  border: 2px solid var(--border-light);
   box-shadow: var(--shadow-float);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   position: relative;
-  transition: all 0.4s ease;
+  will-change: transform, box-shadow, border-color;
 }
 
 .real-template-card.active-target {
   border-color: var(--color-coral);
-  box-shadow: 0 25px 60px rgba(255, 68, 56, 0.25);
-  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 28px 65px rgba(255, 68, 56, 0.25);
 }
 
 .card-header-bar {
-  padding: 14px 20px;
+  height: 44px;
+  padding: 0 18px;
   border-bottom: 1px solid var(--border-light);
   display: flex;
   justify-content: space-between;
   align-items: center;
   background: #FAFAFA;
+  flex-shrink: 0;
 }
 
-/* REAL TEMPLATE AESTHETICS FROM SUNIL'S WEBSITE */
-
-/* 1. DevPort Cosmic (Dark Cyan Terminal with Sunil Kumar) */
-.template-screen.devport {
-  flex: 1;
-  background: #0B132B;
-  color: #fff;
-  padding: 24px;
+.card-header-left {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
-.devport-badge {
-  display: inline-flex;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(0, 240, 255, 0.15);
-  border: 1px solid rgba(0, 240, 255, 0.3);
-  color: #00F0FF;
+
+.card-dots {
+  display: flex;
+  gap: 6px;
+}
+.card-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.card-dots .d-r { background: #FF5F56; }
+.card-dots .d-y { background: #FFBD2E; }
+.card-dots .d-g { background: #27C93F; }
+
+.card-slug {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
+  color: var(--ink-muted);
 }
 
-/* 2. Spotlight Obsidian (Crimson Halo + Interactive Tree) */
-.template-screen.spotlight {
-  flex: 1;
-  background: #0D1117;
-  color: #fff;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-/* 3. Poster Brutalist (Giant Black & White Print Typography) */
-.template-screen.poster {
+.template-img-wrap {
   flex: 1;
-  background: #000;
-  color: #fff;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  font-family: 'Space Grotesk', sans-serif;
+  position: relative;
+  overflow: hidden;
+  background: #111;
 }
 
-/* 4. Clean Minimalist ATS Resume (A4 Document with 96% score) */
-.template-screen.minimal {
-  flex: 1;
-  background: #FFFFFF;
-  color: #0F172A;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border: 1px solid #E2E8F0;
+.template-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  will-change: transform;
 }
 
 /* SCENE 04: REAL LIVE DEVELOPER PORTFOLIO (SUNIL KUMAR) */
 #sc4 {
   background: #FAF8F5;
   display: grid;
-  grid-template-columns: 780px 1fr;
+  grid-template-columns: 710px 1fr;
   align-items: center;
-  padding: 0 100px;
-  gap: 60px;
+  padding: 0 80px;
+  gap: 50px;
 }
 
 .portfolio-widescreen-frame {
-  width: 960px;
-  height: 680px;
+  width: 1020px;
+  height: 558px;
   background: #fff;
-  border-radius: 28px;
+  border-radius: 26px;
   border: 1.5px solid var(--border-light);
   box-shadow: var(--shadow-float);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+}
+
+.sc4-viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #111;
+}
+
+.sc4-slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.sc4-theme-bar {
+  height: 58px;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+}
+
+.sc4-theme-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sc4-theme-pill {
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  background: #F1F5F9;
+  color: var(--ink-secondary);
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.sc4-theme-pill.active {
+  background: var(--color-coral);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 68, 56, 0.35);
 }
 
 .browser-top-bar {
@@ -687,121 +734,81 @@ html, body {
         </div>
       </section>
 
-      <!-- ================= SCENE 03: REAL TEMPLATES SHOWCASE (14.00s – 27.00s) ================= -->
+      <!-- ================= SCENE 03: REAL PORTFOLIO TEMPLATES SHOWCASE (14.00s – 27.00s) ================= -->
       <section class="scene-layer" id="sc3">
         <div style="text-align:center;">
-          <div class="pill-badge green" id="sc3-pill">DESIGN SYSTEM & LIVE SHOWCASE</div>
-          <h2 class="headline hero-lg" id="sc3-title" style="margin-top: 14px;">
+          <div class="pill-badge green" id="sc3-pill">DESIGN SYSTEM &amp; LIVE SHOWCASE</div>
+          <h2 class="headline hero-lg" id="sc3-title" style="margin-top: 10px;">
             6 ATS Resumes. <span class="highlight-pill coral">6 Developer Portfolios.</span>
           </h2>
         </div>
 
         <div class="templates-showcase-grid" id="sc3-cards">
-          <!-- 1. Real DevPort Cosmic (Dark Cyan Terminal with Sunil Kumar) -->
+          <!-- 1. Poster Brutalist (Real Screenshot) -->
           <div class="real-template-card active-target" id="card-1">
             <div class="card-header-bar">
-              <span class="devport-badge">FEATURED</span>
-              <span style="font-size:12px; font-weight:700; color:var(--color-coral);">DevPort Cosmic</span>
+              <div class="card-header-left">
+                <div class="card-dots"><span class="d-r"></span><span class="d-y"></span><span class="d-g"></span></div>
+                <span class="card-slug">resumebuddy.app/p/poster-brutalist</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="card-tag" style="background:#FFF1F2; color:#DC2626; border:1px solid #FECDD3;">PREMIUM ★</span>
+                <span style="font-size:12px; font-weight:800; color:var(--ink-primary);">Poster Brutalist</span>
+              </div>
             </div>
-            <div class="template-screen devport">
-              <div>
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <div style="display:flex; align-items:center; gap:10px;">
-                    <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, #00F0FF, #8B5CF6); display:flex; align-items:center; justify-content:center; color:#000; font-weight:800; font-size:12px;">SK</div>
-                    <div>
-                      <div style="font-size:14px; font-weight:800; color:#fff;">sunil kumar</div>
-                      <div style="font-size:10px; color:#00F0FF; font-family:'JetBrains Mono';">HTML & JavaScript developer</div>
-                    </div>
-                  </div>
-                  <span style="font-size:10px; padding:2px 8px; border-radius:100px; background:rgba(0,240,255,0.15); color:#00F0FF;">Live Demo</span>
-                </div>
-
-                <div style="margin-top:20px; background:rgba(255,255,255,0.04); border-radius:12px; padding:14px; border:1px solid rgba(0,240,255,0.2);">
-                  <div style="font-size:11px; font-family:'JetBrains Mono'; color:#00F0FF;">// 01. FEATURED PROJECT</div>
-                  <div style="font-size:14px; font-weight:700; color:#fff; margin-top:4px;">AI-Resume-builder</div>
-                  <p style="font-size:11px; color:#94A3B8; margin-top:4px; line-height:1.4;">
-                    Full-stack AI resume and portfolio engine with ATS keyword optimization and dynamic templates.
-                  </p>
-                  <div style="display:flex; gap:6px; margin-top:8px;">
-                    <span style="padding:2px 6px; border-radius:4px; background:rgba(0,240,255,0.1); font-size:10px; font-family:'JetBrains Mono'; color:#00F0FF;">#React</span>
-                    <span style="padding:2px 6px; border-radius:4px; background:rgba(0,240,255,0.1); font-size:10px; font-family:'JetBrains Mono'; color:#00F0FF;">#TypeScript</span>
-                  </div>
-                </div>
-              </div>
-              <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:10px; font-size:11px; font-family:'JetBrains Mono'; color:#94A3B8;">
-                Core: JavaScript · HTML5 · CSS3 · React · Git
-              </div>
+            <div class="template-img-wrap">
+              <img src="assets/templates/poster-brutalist.jpg" alt="Poster Brutalist Real Portfolio Template">
             </div>
           </div>
 
-          <!-- 2. Real Spotlight Obsidian (Crimson Halo) -->
+          <!-- 2. Spotlight (Real Screenshot) -->
           <div class="real-template-card" id="card-2">
             <div class="card-header-bar">
-              <span style="font-size:11px; font-weight:700; color:#EF4444; font-family:'JetBrains Mono';">PREMIUM ★</span>
-              <span style="font-size:12px; font-weight:700; color:var(--ink-secondary);">Spotlight Obsidian</span>
+              <div class="card-header-left">
+                <div class="card-dots"><span class="d-r"></span><span class="d-y"></span><span class="d-g"></span></div>
+                <span class="card-slug">resumebuddy.app/p/spotlight</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="card-tag" style="background:#FEF2F2; color:#EF4444; border:1px solid #FECACA;">FEATURED</span>
+                <span style="font-size:12px; font-weight:800; color:var(--ink-primary);">Spotlight</span>
+              </div>
             </div>
-            <div class="template-screen spotlight">
-              <div>
-                <div style="display:flex; align-items:center; gap:12px;">
-                  <div style="width:36px; height:36px; border-radius:50%; background:#EF4444; border:2px solid #fff; box-shadow:0 0 16px rgba(239,68,68,0.5);"></div>
-                  <div>
-                    <div style="font-size:14px; font-weight:800;">Hi, I'm sunil</div>
-                    <div style="font-size:11px; color:#94A3B8;">HTML and JavaScript developer</div>
-                  </div>
-                </div>
-
-                <div style="margin-top:20px; padding:14px; background:rgba(255,255,255,0.05); border-radius:12px; border:1px solid rgba(255,255,255,0.1);">
-                  <div style="font-size:10px; font-family:'JetBrains Mono'; color:#EF4444; text-transform:uppercase;">Connected Expertise Tree</div>
-                  <div style="font-size:13px; font-weight:700; margin-top:4px;">Interactive Web Experiences</div>
-                  <div style="font-size:11px; color:#94A3B8; margin-top:4px;">Kinetic typography, brutalist poster layouts, and canvas animations.</div>
-                </div>
-              </div>
-              <div style="font-size:11px; font-family:'JetBrains Mono'; color:#EF4444;">
-                Active: Crimson Editorial Halo
-              </div>
+            <div class="template-img-wrap">
+              <img src="assets/templates/spotlight.jpg" alt="Spotlight Real Portfolio Template">
             </div>
           </div>
 
-          <!-- 3. Real Poster Brutalist (Print Ticker Tilted) -->
+          <!-- 3. Crimson Editorial (Real Screenshot) -->
           <div class="real-template-card" id="card-3">
             <div class="card-header-bar">
-              <span style="font-size:11px; font-weight:700; color:#fff; background:#000; padding:2px 8px; border-radius:4px; font-family:'JetBrains Mono';">BRUTALIST</span>
-              <span style="font-size:12px; font-weight:700; color:var(--ink-secondary);">Poster Print</span>
+              <div class="card-header-left">
+                <div class="card-dots"><span class="d-r"></span><span class="d-y"></span><span class="d-g"></span></div>
+                <span class="card-slug">resumebuddy.app/p/crimson-editorial</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="card-tag" style="background:#7F1D1D; color:#FFFFFF;">EDITORIAL ★</span>
+                <span style="font-size:12px; font-weight:800; color:var(--ink-primary);">Crimson Editorial</span>
+              </div>
             </div>
-            <div class="template-screen poster">
-              <div>
-                <div style="font-size:32px; font-weight:900; letter-spacing:-0.05em; line-height:0.95;">SUNIL<br>KUMAR</div>
-                <div style="font-size:11px; color:#A1A1AA; margin-top:8px; font-family:'JetBrains Mono';">HTML & JAVASCRIPT DEVELOPER</div>
-                <div style="background:#fff; color:#000; padding:6px 10px; font-weight:900; font-size:11px; margin-top:16px;">
-                  ✦ CREATIVE • VISIONARY • ENGINEER ✦
-                </div>
-              </div>
-              <div style="border-top:1px solid #333; padding-top:10px; font-size:11px; color:#888;">
-                github.com/sunilkumar25kush
-              </div>
+            <div class="template-img-wrap">
+              <img src="assets/templates/crimson-editorial.jpg" alt="Crimson Editorial Real Portfolio Template">
             </div>
           </div>
 
-          <!-- 4. Real Clean Minimalist ATS Resume -->
+          <!-- 4. Doodle Scrapbook (Real Screenshot) -->
           <div class="real-template-card" id="card-4">
             <div class="card-header-bar">
-              <span style="font-size:11px; font-weight:700; color:#065F46; background:#D1FAE5; padding:2px 8px; border-radius:4px; font-family:'JetBrains Mono';">ATS 96%</span>
-              <span style="font-size:12px; font-weight:700; color:var(--color-mint);">A4 Document</span>
+              <div class="card-header-left">
+                <div class="card-dots"><span class="d-r"></span><span class="d-y"></span><span class="d-g"></span></div>
+                <span class="card-slug">resumebuddy.app/p/doodle-scrapbook</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="card-tag" style="background:#312E81; color:#E0E7FF;">CREATIVE</span>
+                <span style="font-size:12px; font-weight:800; color:var(--ink-primary);">Doodle Scrapbook</span>
+              </div>
             </div>
-            <div class="template-screen minimal">
-              <div>
-                <div style="font-size:16px; font-weight:900; border-bottom:2px solid #0F172A; padding-bottom:4px;">SUNIL KUMAR</div>
-                <div style="font-size:11px; color:#475569; margin-top:4px; font-family:'JetBrains Mono';">Full Stack & Frontend Systems · India</div>
-                <div style="margin-top:16px; font-size:11px; line-height:1.5; color:#334155;">
-                  <strong>Core Qualifications & Impact:</strong><br>
-                  • Built full-stack AI resume and portfolio engine<br>
-                  • Deterministic keyword optimization for ATS screeners<br>
-                  • React 19, TypeScript, Tailwind v4, Node.js
-                </div>
-              </div>
-              <div style="font-size:11px; font-weight:700; color:#10B981; border-top:1px solid #E2E8F0; padding-top:8px;">
-                ✓ Greenhouse, Lever & Workday Indexed
-              </div>
+            <div class="template-img-wrap">
+              <img src="assets/templates/doodle-scrapbook.png" alt="Doodle Scrapbook Real Portfolio Template">
             </div>
           </div>
         </div>
@@ -815,21 +822,21 @@ html, body {
             A targeted resume gets the screen.<br>
             <span class="highlight-pill forest">A live portfolio</span> gets the offer.
           </h2>
-          <p style="font-size: 22px; color: var(--ink-secondary); margin-top: 20px; line-height: 1.5; max-width: 620px;">
-            Recruiters scan resumes in 6 seconds. Engineering hiring managers click your live portfolio to verify real code architecture, live demos, and open-source contributions.
+          <p style="font-size: 21px; color: var(--ink-secondary); margin-top: 20px; line-height: 1.5; max-width: 620px;">
+            Switch between Poster Brutalist, Spotlight, Crimson Editorial, and Doodle Scrapbook in one click — populated directly from your resume.
           </p>
 
-          <div style="display:flex; gap:16px; margin-top: 36px;">
+          <div style="display:flex; gap:16px; margin-top: 32px;">
             <span class="sticker yellow">Zero manual website coding</span>
             <span class="sticker blue">Instant public URL sharing</span>
           </div>
 
-          <div style="font-family:'Instrument Serif', Georgia, serif; font-style:italic; font-size:26px; color:var(--color-cobalt); margin-top:32px;">
-            ↳ Live at resumebuddy.app/portfolio-templates/devport
+          <div style="font-family:'Instrument Serif', Georgia, serif; font-style:italic; font-size:26px; color:var(--color-cobalt); margin-top:28px;" id="sc4-live-link">
+            ↳ Live at resumebuddy.app/p/sunil-kumar
           </div>
         </div>
 
-        <!-- Real Live Portfolio Window for Sunil Kumar -->
+        <!-- Real Live Portfolio Browser Window Cycling Actual Templates -->
         <div class="portfolio-widescreen-frame" id="sc4-browser">
           <div class="browser-top-bar">
             <div class="browser-dots">
@@ -837,59 +844,24 @@ html, body {
               <span class="browser-dot y"></span>
               <span class="browser-dot g"></span>
             </div>
-            <div class="browser-url-pill">resumebuddy.app/portfolio-templates/devport</div>
+            <div class="browser-url-pill" id="sc4-url-pill">resumebuddy.app/p/poster-brutalist</div>
             <span class="sticker mint">Live ↗</span>
           </div>
-          <div style="flex:1; padding:36px; background:#0B132B; color:#fff; display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <div style="display:flex; align-items:center; gap:18px;">
-                  <div style="width:60px; height:60px; border-radius:50%; background:linear-gradient(135deg, #00F0FF, #8B5CF6); display:flex; align-items:center; justify-content:center; color:#000; font-weight:800; font-size:20px; box-shadow:0 0 24px rgba(0,240,255,0.4);">
-                    SK
-                  </div>
-                  <div>
-                    <h3 style="font-size:24px; font-weight:800;">sunil kumar</h3>
-                    <p style="font-size:13px; color:#00F0FF; font-family:'JetBrains Mono';">HTML and JavaScript developer</p>
-                  </div>
-                </div>
-                <div style="display:flex; gap:12px;">
-                  <span style="padding:8px 18px; border-radius:100px; background:rgba(0,240,255,0.15); border:1px solid rgba(0,240,255,0.3); color:#00F0FF; font-size:12px; font-weight:700;">
-                    Available for Opportunities
-                  </span>
-                </div>
-              </div>
 
-              <!-- Real Featured Projects on his actual site -->
-              <div style="margin-top:28px; display:grid; grid-template-columns:1fr 1fr; gap:18px;">
-                <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(0,240,255,0.25); border-radius:16px; padding:20px;">
-                  <div style="font-size:12px; font-family:'JetBrains Mono'; color:#00F0FF;">// 01. FEATURED PROJECT</div>
-                  <div style="font-size:17px; font-weight:800; color:#fff; margin-top:4px;">AI-Resume-builder</div>
-                  <p style="font-size:12px; color:#94A3B8; margin-top:6px; line-height:1.5;">
-                    Full-stack AI resume and portfolio engine with ATS keyword optimization and dynamic templates.
-                  </p>
-                  <div style="display:flex; gap:6px; margin-top:12px;">
-                    <span style="padding:4px 8px; border-radius:4px; background:rgba(0,240,255,0.15); font-size:11px; font-family:'JetBrains Mono'; color:#00F0FF;">#React</span>
-                    <span style="padding:4px 8px; border-radius:4px; background:rgba(0,240,255,0.15); font-size:11px; font-family:'JetBrains Mono'; color:#00F0FF;">#TypeScript</span>
-                  </div>
-                </div>
+          <div class="sc4-viewport">
+            <img class="sc4-slide-img" id="sc4-img-1" src="assets/templates/poster-brutalist.jpg" alt="Poster Brutalist Live">
+            <img class="sc4-slide-img" id="sc4-img-2" src="assets/templates/spotlight.jpg" alt="Spotlight Live">
+            <img class="sc4-slide-img" id="sc4-img-3" src="assets/templates/crimson-editorial.jpg" alt="Crimson Editorial Live">
+            <img class="sc4-slide-img" id="sc4-img-4" src="assets/templates/doodle-scrapbook.png" alt="Doodle Scrapbook Live">
+          </div>
 
-                <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:20px;">
-                  <div style="font-size:12px; font-family:'JetBrains Mono'; color:#8B5CF6;">// 02. INTERACTIVE EXPERIENCES</div>
-                  <div style="font-size:17px; font-weight:800; color:#fff; margin-top:4px;">Web Animations & GSAP</div>
-                  <p style="font-size:12px; color:#94A3B8; margin-top:6px; line-height:1.5;">
-                    Kinetic typography, brutalist poster layouts, and canvas 3D interactive experiences.
-                  </p>
-                  <div style="display:flex; gap:6px; margin-top:12px;">
-                    <span style="padding:4px 8px; border-radius:4px; background:rgba(139,92,246,0.15); font-size:11px; font-family:'JetBrains Mono'; color:#C4B5FD;">#JavaScript</span>
-                    <span style="padding:4px 8px; border-radius:4px; background:rgba(139,92,246,0.15); font-size:11px; font-family:'JetBrains Mono'; color:#C4B5FD;">#Canvas</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:18px; display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:13px; font-family:'JetBrains Mono'; color:#94A3B8;">4+ Projects · 2+ Years Exp · github.com/sunilkumar25kush</span>
-              <span style="font-size:13px; font-weight:700; color:#00F0FF;">Active Theme: DevPort Cosmic ↗</span>
+          <div class="sc4-theme-bar">
+            <span style="font-size:12px; font-family:'JetBrains Mono', monospace; color:var(--ink-muted); font-weight:600;">SWITCH LIVE THEME:</span>
+            <div class="sc4-theme-pills">
+              <span class="sc4-theme-pill active" id="sc4-pill-1">Poster Brutalist</span>
+              <span class="sc4-theme-pill" id="sc4-pill-2">Spotlight</span>
+              <span class="sc4-theme-pill" id="sc4-pill-3">Crimson Editorial</span>
+              <span class="sc4-theme-pill" id="sc4-pill-4">Doodle Scrapbook</span>
             </div>
           </div>
         </div>
@@ -1112,12 +1084,35 @@ function renderGL(t) {
 /* =========================================================
    MASTER TIMELINE ORCHESTRATION (50.0 SECONDS)
    ========================================================= */
+const sc4Themes = [
+  { t: 27.0, url: 'resumebuddy.app/p/poster-brutalist', idx: 1 },
+  { t: 29.6, url: 'resumebuddy.app/p/spotlight', idx: 2 },
+  { t: 32.2, url: 'resumebuddy.app/p/crimson-editorial', idx: 3 },
+  { t: 34.8, url: 'resumebuddy.app/p/doodle-scrapbook', idx: 4 },
+];
+const sc4UrlPill = document.getElementById('sc4-url-pill');
+const sc4Pills = [1, 2, 3, 4].map(i => document.getElementById(`sc4-pill-${i}`));
+
+function syncSc4Theme(t) {
+  let active = sc4Themes[0];
+  for (const item of sc4Themes) {
+    if (t >= item.t) active = item;
+  }
+  if (sc4UrlPill && sc4UrlPill.textContent !== active.url) {
+    sc4UrlPill.textContent = active.url;
+  }
+  sc4Pills.forEach((p, idx) => {
+    if (p) p.classList.toggle('active', idx + 1 === active.idx);
+  });
+}
+
 const DURATION = 50.0;
 const tl = gsap.timeline({
   paused: true,
   onUpdate: () => {
     const t = tl.time();
     renderGL(t);
+    syncSc4Theme(t);
     document.getElementById('clock').textContent = t.toFixed(2) + 's';
     document.getElementById('scrub').value = (t / DURATION) * 1000;
   },
@@ -1190,29 +1185,37 @@ tl.fromTo('#sc3-cards .real-template-card',
   14.2
 );
 
-// Focus 1: DevPort Cosmic (Terminal, Sunil Kumar)
-tl.to('#card-1', { scale: 1.06, borderColor: '#00F0FF', boxShadow: '0 25px 60px rgba(0,240,255,0.3)', duration: 0.8 }, 16.0);
-tl.call(() => { sfx.playPop(0, 950); }, null, 16.0);
+// Focus 1: Poster Brutalist (Red gradient PORTFOLIO + Sunil)
+tl.to('#card-1', { scale: 1.03, borderColor: '#FF4438', boxShadow: '0 28px 65px rgba(255,68,56,0.28)', duration: 0.7 }, 15.8);
+tl.to('#card-1 img', { scale: 1.02, duration: 1.8, ease: 'sine.inOut' }, 15.8);
+tl.call(() => { sfx.playPop(0, 950); }, null, 15.8);
 
-// Focus 2: Spotlight Obsidian (Crimson Halo)
-tl.to('#card-1', { scale: 1.0, borderColor: 'var(--border-light)', boxShadow: 'var(--shadow-float)', duration: 0.6 }, 18.5);
-tl.to('#card-2', { scale: 1.06, borderColor: '#EF4444', boxShadow: '0 25px 60px rgba(239,68,68,0.3)', duration: 0.8 }, 18.5);
-tl.call(() => { sfx.playPop(0, 1050); }, null, 18.5);
+// Focus 2: Spotlight (Clean white editorial about me)
+tl.to('#card-1', { scale: 1.0, borderColor: 'rgba(15,23,42,0.08)', boxShadow: '0 24px 60px -12px rgba(15,23,42,0.12)', duration: 0.5 }, 18.4);
+tl.to('#card-1 img', { scale: 1.0, duration: 0.5 }, 18.4);
+tl.to('#card-2', { scale: 1.03, borderColor: '#EF4444', boxShadow: '0 28px 65px rgba(239,68,68,0.25)', duration: 0.7 }, 18.4);
+tl.to('#card-2 img', { scale: 1.02, duration: 1.8, ease: 'sine.inOut' }, 18.4);
+tl.call(() => { sfx.playPop(0, 1050); }, null, 18.4);
 
-// Focus 3: Poster Brutalist
-tl.to('#card-2', { scale: 1.0, borderColor: 'var(--border-light)', boxShadow: 'var(--shadow-float)', duration: 0.6 }, 21.0);
-tl.to('#card-3', { scale: 1.06, borderColor: '#000', boxShadow: '0 25px 60px rgba(0,0,0,0.35)', duration: 0.8 }, 21.0);
-tl.call(() => { sfx.playPop(0, 850); }, null, 21.0);
+// Focus 3: Crimson Editorial (Deep red lanyard badge)
+tl.to('#card-2', { scale: 1.0, borderColor: 'rgba(15,23,42,0.08)', boxShadow: '0 24px 60px -12px rgba(15,23,42,0.12)', duration: 0.5 }, 21.0);
+tl.to('#card-2 img', { scale: 1.0, duration: 0.5 }, 21.0);
+tl.to('#card-3', { scale: 1.03, borderColor: '#991B1B', boxShadow: '0 28px 65px rgba(153,27,27,0.32)', duration: 0.7 }, 21.0);
+tl.to('#card-3 img', { scale: 1.02, duration: 1.8, ease: 'sine.inOut' }, 21.0);
+tl.call(() => { sfx.playPop(0, 880); }, null, 21.0);
 
-// Focus 4: Clean Minimalist ATS Resume (96% pass score)
-tl.to('#card-3', { scale: 1.0, borderColor: 'var(--border-light)', boxShadow: 'var(--shadow-float)', duration: 0.6 }, 23.5);
-tl.to('#card-4', { scale: 1.06, borderColor: '#10B981', boxShadow: '0 25px 60px rgba(16,185,129,0.3)', duration: 0.8 }, 23.5);
-tl.call(() => { sfx.playChime(0); }, null, 23.5);
+// Focus 4: Doodle Scrapbook (Dark matte handwritten theme)
+tl.to('#card-3', { scale: 1.0, borderColor: 'rgba(15,23,42,0.08)', boxShadow: '0 24px 60px -12px rgba(15,23,42,0.12)', duration: 0.5 }, 23.6);
+tl.to('#card-3 img', { scale: 1.0, duration: 0.5 }, 23.6);
+tl.to('#card-4', { scale: 1.03, borderColor: '#6366F1', boxShadow: '0 28px 65px rgba(99,102,241,0.3)', duration: 0.7 }, 23.6);
+tl.to('#card-4 img', { scale: 1.02, duration: 1.8, ease: 'sine.inOut' }, 23.6);
+tl.call(() => { sfx.playChime(0); }, null, 23.6);
 
 tl.to('#sc3', { opacity: 0, scale: 0.94, duration: 0.7 }, 26.3);
 
 /* ---------------------------------------------------------
    SCENE 04: REAL LIVE DEVELOPER PORTFOLIO (27.00s – 38.00s)
+   Cycles live through all 4 real portfolio screenshots!
    --------------------------------------------------------- */
 tl.call(() => { sfx.playWhoosh(0); }, null, 27.0);
 tl.set('#sc4', { opacity: 1 }, 27.0);
@@ -1220,15 +1223,37 @@ tl.set('#sc4', { opacity: 1 }, 27.0);
 tl.fromTo('#sc4-pill', { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 }, 27.2);
 tl.fromTo('#sc4-title-left', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7 }, 27.4);
 
-// Sunil's real live browser window
+// Live browser window entrance
 tl.fromTo('#sc4-browser',
   { opacity: 0, x: 120, rotateY: -6, scale: 0.9 },
-  { opacity: 1, x: 0, rotateY: 0, scale: 1.0, duration: 1.1, ease: 'power3.out' },
-  27.6
+  { opacity: 1, x: 0, rotateY: 0, scale: 1.0, duration: 1.0, ease: 'power3.out' },
+  27.4
 );
 
-// Gentle breathing animation on portfolio
-tl.to('#sc4-browser', { y: -16, duration: 2.8, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 29.5);
+// Slide 1: Poster Brutalist (27.0s – 29.6s)
+tl.set('#sc4-img-1', { opacity: 1, scale: 1.0 }, 27.0);
+tl.to('#sc4-img-1', { scale: 1.015, duration: 2.5, ease: 'sine.inOut' }, 27.2);
+
+// Slide 2: Spotlight (29.6s – 32.2s)
+tl.call(() => { sfx.playPop(0, 920); }, null, 29.6);
+tl.to('#sc4-img-1', { opacity: 0, duration: 0.45 }, 29.6);
+tl.fromTo('#sc4-img-2', { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1.0, duration: 0.55, ease: 'power2.out' }, 29.6);
+tl.to('#sc4-img-2', { scale: 1.015, duration: 2.0, ease: 'sine.inOut' }, 30.2);
+
+// Slide 3: Crimson Editorial (32.2s – 34.8s)
+tl.call(() => { sfx.playPop(0, 1040); }, null, 32.2);
+tl.to('#sc4-img-2', { opacity: 0, duration: 0.45 }, 32.2);
+tl.fromTo('#sc4-img-3', { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1.0, duration: 0.55, ease: 'power2.out' }, 32.2);
+tl.to('#sc4-img-3', { scale: 1.015, duration: 2.0, ease: 'sine.inOut' }, 32.8);
+
+// Slide 4: Doodle Scrapbook (34.8s – 37.3s)
+tl.call(() => { sfx.playChime(0); }, null, 34.8);
+tl.to('#sc4-img-3', { opacity: 0, duration: 0.45 }, 34.8);
+tl.fromTo('#sc4-img-4', { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1.0, duration: 0.55, ease: 'power2.out' }, 34.8);
+tl.to('#sc4-img-4', { scale: 1.015, duration: 2.0, ease: 'sine.inOut' }, 35.4);
+
+// Subtle breathing float on browser
+tl.to('#sc4-browser', { y: -12, duration: 2.6, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 29.0);
 
 tl.to('#sc4', { opacity: 0, y: -30, duration: 0.7 }, 37.3);
 
