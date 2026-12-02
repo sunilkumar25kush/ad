@@ -181,42 +181,85 @@ html, body {
 .progress-fill-amber { width: 22%; background: #F59E0B; }
 .progress-fill-green { width: 40%; background: #10B981; }
 
-/* Scene 3: Grid of 4 Templates */
+/* Scene 3: Stack of 4 Real Widescreen Portfolio Templates */
 .templates-grid-vert {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   width: 100%;
-  max-width: 900px;
-  margin-top: 36px;
+  max-width: 840px;
+  margin-top: 22px;
 }
 .template-card-vert {
   background: #fff;
-  border-radius: 22px;
-  padding: 22px;
-  border: 1.5px solid var(--border-light);
+  border-radius: 20px;
+  border: 2px solid var(--border-light);
   box-shadow: var(--shadow-crisp);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 420px;
+  overflow: hidden;
+  height: 374px;
 }
 .template-card-vert.featured {
   border: 2.5px solid var(--color-coral);
   box-shadow: 0 20px 50px rgba(255, 68, 56, 0.25);
 }
+.vert-card-bar {
+  height: 36px;
+  padding: 0 16px;
+  background: #FAFAFA;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.vert-card-img {
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  background: #111;
+}
+.vert-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
 
 /* Scene 4: Live Portfolio */
 .portfolio-card-vert {
   width: 100%;
-  max-width: 860px;
-  background: #0B132B;
-  color: #fff;
+  max-width: 960px;
+  background: #fff;
+  color: var(--ink-primary);
   border-radius: 28px;
-  padding: 36px;
+  overflow: hidden;
   box-shadow: var(--shadow-float);
-  border: 1px solid rgba(0,240,255,0.3);
+  border: 1.5px solid var(--border-light);
   margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+}
+.vert-live-viewport {
+  position: relative;
+  width: 100%;
+  height: 424px;
+  background: #111;
+  overflow: hidden;
+}
+.vert-live-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0;
 }
 
 /* Scene 5 */
@@ -332,56 +375,56 @@ html, body {
         </div>
       </section>
 
-      <!-- SCENE 03: SHOWCASING REAL TEMPLATES (14s - 27s) -->
+      <!-- SCENE 03: SHOWCASING REAL PORTFOLIO TEMPLATES (14s - 27s) -->
       <section class="scene-layer" id="sc3">
-        <div class="pill-badge green">DESIGN SYSTEM & LIVE SHOWCASE</div>
-        <h2 class="headline hero-lg" style="margin-top: 20px;">
+        <div class="pill-badge green">DESIGN SYSTEM &amp; LIVE SHOWCASE</div>
+        <h2 class="headline hero-lg" style="margin-top: 16px;">
           6 ATS Resumes.<br>
           <span class="highlight-pill coral">6 Developer Portfolios.</span>
         </h2>
         <div class="templates-grid-vert" id="sc3-cards">
-          <!-- 1. Real DevPort Cosmic -->
-          <div class="template-card-vert featured">
-            <span style="font-size:11px; font-weight:700; color:#00F0FF; font-family:'JetBrains Mono';">FEATURED</span>
-            <div style="flex:1; margin:12px 0; background:#0B132B; border-radius:12px; padding:14px; color:#00F0FF;">
-              <div style="font-size:13px; font-weight:800; color:#fff;">sunil kumar</div>
-              <div style="font-size:10px; color:#00F0FF; font-family:'JetBrains Mono';">HTML & JS Developer</div>
-              <div style="margin-top:8px; font-size:11px; color:#fff;">AI-Resume-builder</div>
-              <div style="font-size:9px; color:#94A3B8;">#React #TypeScript #Node</div>
+          <!-- 1. Poster Brutalist -->
+          <div class="template-card-vert featured" id="vcard-1">
+            <div class="vert-card-bar">
+              <span style="color:#DC2626;">PREMIUM ★ Poster Brutalist</span>
+              <span style="color:var(--ink-muted);">resumebuddy.app/p/poster</span>
             </div>
-            <div style="font-size:14px; font-weight:800; color:var(--color-coral);">DevPort Cosmic</div>
+            <div class="vert-card-img">
+              <img src="assets/templates/poster-brutalist.jpg" alt="Poster Brutalist Template">
+            </div>
           </div>
 
-          <!-- 2. Real Spotlight Obsidian -->
-          <div class="template-card-vert">
-            <span style="font-size:11px; font-weight:700; color:#EF4444; font-family:'JetBrains Mono';">PREMIUM ★</span>
-            <div style="flex:1; margin:12px 0; background:#0D1117; border-radius:12px; padding:14px; color:#fff;">
-              <div style="font-size:13px; font-weight:800;">Spotlight Obsidian</div>
-              <div style="font-size:10px; color:#94A3B8; margin-top:2px;">Crimson Halo · Expertise Tree</div>
-              <div style="margin-top:8px; font-size:10px; color:#EF4444;">Interactive Projects ↗</div>
+          <!-- 2. Spotlight -->
+          <div class="template-card-vert" id="vcard-2">
+            <div class="vert-card-bar">
+              <span style="color:#EF4444;">FEATURED · Spotlight</span>
+              <span style="color:var(--ink-muted);">resumebuddy.app/p/spotlight</span>
             </div>
-            <div style="font-size:14px; font-weight:700;">Spotlight Obsidian</div>
+            <div class="vert-card-img">
+              <img src="assets/templates/spotlight.jpg" alt="Spotlight Template">
+            </div>
           </div>
 
-          <!-- 3. Real Poster Brutalist -->
-          <div class="template-card-vert">
-            <span style="font-size:11px; font-weight:700; font-family:'JetBrains Mono';">BRUTALIST</span>
-            <div style="flex:1; margin:12px 0; background:#000; border-radius:12px; padding:14px; color:#fff;">
-              <div style="font-size:18px; font-weight:900;">SUNIL KUMAR</div>
-              <div style="font-size:9px; color:#999; margin-top:4px;">✦ CREATIVE • VISIONARY ✦</div>
+          <!-- 3. Crimson Editorial -->
+          <div class="template-card-vert" id="vcard-3">
+            <div class="vert-card-bar">
+              <span style="color:#7F1D1D;">EDITORIAL ★ Crimson Editorial</span>
+              <span style="color:var(--ink-muted);">resumebuddy.app/p/editorial</span>
             </div>
-            <div style="font-size:14px; font-weight:700;">Poster Brutalist</div>
+            <div class="vert-card-img">
+              <img src="assets/templates/crimson-editorial.jpg" alt="Crimson Editorial Template">
+            </div>
           </div>
 
-          <!-- 4. Real Clean Minimalist ATS -->
-          <div class="template-card-vert">
-            <span style="font-size:11px; font-weight:700; color:#10B981; font-family:'JetBrains Mono';">ATS 96%</span>
-            <div style="flex:1; margin:12px 0; background:#FAFAFA; border-radius:12px; padding:14px; color:#111; border:1px solid #E5E7EB;">
-              <div style="font-size:13px; font-weight:800; border-bottom:1.5px solid #111;">SUNIL KUMAR</div>
-              <div style="font-size:10px; color:#4B5563; margin-top:4px;">Full Stack Engineer · India</div>
-              <div style="margin-top:6px; font-size:9px; font-weight:700; color:#10B981;">Greenhouse Verified</div>
+          <!-- 4. Doodle Scrapbook -->
+          <div class="template-card-vert" id="vcard-4">
+            <div class="vert-card-bar">
+              <span style="color:#4F46E5;">CREATIVE · Doodle Scrapbook</span>
+              <span style="color:var(--ink-muted);">resumebuddy.app/p/doodle</span>
             </div>
-            <div style="font-size:14px; font-weight:700;">Clean Minimalist ATS</div>
+            <div class="vert-card-img">
+              <img src="assets/templates/doodle-scrapbook.png" alt="Doodle Scrapbook Template">
+            </div>
           </div>
         </div>
       </section>
@@ -394,25 +437,19 @@ html, body {
           <span class="highlight-pill forest">A live portfolio</span> gets the offer.
         </h2>
         <div class="portfolio-card-vert" id="sc4-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:14px;">
-            <span style="font-family:'JetBrains Mono'; font-size:13px; color:#00F0FF;">resumebuddy.app/p/devport</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:16px 24px; background:#F8FAFC; border-bottom:1px solid #E2E8F0;">
+            <span style="font-family:'JetBrains Mono'; font-size:14px; font-weight:700; color:var(--ink-secondary);" id="vsc4-url">resumebuddy.app/p/poster-brutalist</span>
             <span class="sticker mint">Live ↗</span>
           </div>
-          <div style="margin-top:20px; display:flex; align-items:center; gap:16px;">
-            <div style="width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg, #00F0FF, #8B5CF6); display:flex; align-items:center; justify-content:center; color:#000; font-weight:800; font-size:18px;">SK</div>
-            <div>
-              <h3 style="font-size:22px; font-weight:800;">sunil kumar</h3>
-              <p style="font-size:13px; color:#00F0FF; font-family:'JetBrains Mono';">HTML and JavaScript developer</p>
-            </div>
+          <div class="vert-live-viewport">
+            <img class="vert-live-slide" id="vsc4-img-1" src="assets/templates/poster-brutalist.jpg" alt="Poster Brutalist Live">
+            <img class="vert-live-slide" id="vsc4-img-2" src="assets/templates/spotlight.jpg" alt="Spotlight Live">
+            <img class="vert-live-slide" id="vsc4-img-3" src="assets/templates/crimson-editorial.jpg" alt="Crimson Editorial Live">
+            <img class="vert-live-slide" id="vsc4-img-4" src="assets/templates/doodle-scrapbook.png" alt="Doodle Scrapbook Live">
           </div>
-          <div style="margin-top:20px; padding:18px; border-radius:14px; background:rgba(255,255,255,0.05); border:1px solid rgba(0,240,255,0.2);">
-            <div style="font-size:11px; font-family:'JetBrains Mono'; color:#00F0FF;">// FEATURED PROJECT</div>
-            <div style="font-size:16px; font-weight:800; margin-top:4px;">AI-Resume-builder</div>
-            <p style="font-size:12px; color:#94A3B8; margin-top:4px;">Full-stack AI resume and portfolio engine with ATS keyword optimization.</p>
-            <div style="display:flex; gap:6px; margin-top:10px;">
-              <span style="padding:2px 8px; border-radius:4px; background:rgba(0,240,255,0.15); font-size:11px; font-family:'JetBrains Mono'; color:#00F0FF;">#React</span>
-              <span style="padding:2px 8px; border-radius:4px; background:rgba(0,240,255,0.15); font-size:11px; font-family:'JetBrains Mono'; color:#00F0FF;">#TypeScript</span>
-            </div>
+          <div style="padding:18px 24px; background:#fff; display:flex; justify-content:space-between; align-items:center; border-top:1px solid #E2E8F0;">
+            <span style="font-family:'JetBrains Mono'; font-size:13px; color:var(--ink-muted);">1-Click Theme Switcher</span>
+            <span style="font-family:'JetBrains Mono'; font-size:13px; font-weight:800; color:var(--color-coral);" id="vsc4-theme">Poster Brutalist</span>
           </div>
         </div>
       </section>
@@ -493,12 +530,31 @@ pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
 const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.25, color: 0xFF6B35, transparent: true, opacity: 0.25 }));
 scene.add(particles);
 
+const vsc4Themes = [
+  { t: 27.0, url: 'resumebuddy.app/p/poster-brutalist', label: 'Poster Brutalist' },
+  { t: 29.6, url: 'resumebuddy.app/p/spotlight', label: 'Spotlight' },
+  { t: 32.2, url: 'resumebuddy.app/p/crimson-editorial', label: 'Crimson Editorial' },
+  { t: 34.8, url: 'resumebuddy.app/p/doodle-scrapbook', label: 'Doodle Scrapbook' },
+];
+const vsc4Url = document.getElementById('vsc4-url');
+const vsc4Theme = document.getElementById('vsc4-theme');
+
+function syncVertTheme(t) {
+  let active = vsc4Themes[0];
+  for (const item of vsc4Themes) {
+    if (t >= item.t) active = item;
+  }
+  if (vsc4Url) vsc4Url.textContent = active.url;
+  if (vsc4Theme) vsc4Theme.textContent = active.label;
+}
+
 const DURATION = 50.0;
 const tl = gsap.timeline({
   repeat: -1,
   onUpdate: () => {
     const t = tl.time();
     particles.rotation.y = t * 0.02;
+    syncVertTheme(t);
     renderer.render(scene, camera);
   }
 });
@@ -516,14 +572,28 @@ tl.set('#sc2', { opacity: 1 }, 7.0);
 tl.fromTo('#sc2 h1', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8 }, 7.4);
 tl.to('#sc2', { opacity: 0, duration: 0.7 }, 13.3);
 
-// Scene 3
+// Scene 3: 4 Real Portfolio Templates
 tl.set('#sc3', { opacity: 1 }, 14.0);
 tl.fromTo('#sc3-cards .template-card-vert', { opacity: 0, y: 40 }, { opacity: 1, y: 0, stagger: 0.12, duration: 0.8 }, 14.2);
+tl.to('#vcard-1', { scale: 1.03, borderColor: '#FF4438', duration: 0.6 }, 16.0);
+tl.to('#vcard-1', { scale: 1.0, borderColor: 'rgba(15,23,42,0.08)', duration: 0.5 }, 18.5);
+tl.to('#vcard-2', { scale: 1.03, borderColor: '#EF4444', duration: 0.6 }, 18.5);
+tl.to('#vcard-2', { scale: 1.0, borderColor: 'rgba(15,23,42,0.08)', duration: 0.5 }, 21.0);
+tl.to('#vcard-3', { scale: 1.03, borderColor: '#991B1B', duration: 0.6 }, 21.0);
+tl.to('#vcard-3', { scale: 1.0, borderColor: 'rgba(15,23,42,0.08)', duration: 0.5 }, 23.5);
+tl.to('#vcard-4', { scale: 1.03, borderColor: '#6366F1', duration: 0.6 }, 23.5);
 tl.to('#sc3', { opacity: 0, duration: 0.7 }, 26.3);
 
-// Scene 4
+// Scene 4: Cycling Live Portfolio Preview
 tl.set('#sc4', { opacity: 1 }, 27.0);
-tl.fromTo('#sc4-card', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9 }, 27.5);
+tl.fromTo('#sc4-card', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9 }, 27.4);
+tl.set('#vsc4-img-1', { opacity: 1 }, 27.0);
+tl.to('#vsc4-img-1', { opacity: 0, duration: 0.45 }, 29.6);
+tl.fromTo('#vsc4-img-2', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 29.6);
+tl.to('#vsc4-img-2', { opacity: 0, duration: 0.45 }, 32.2);
+tl.fromTo('#vsc4-img-3', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 32.2);
+tl.to('#vsc4-img-3', { opacity: 0, duration: 0.45 }, 34.8);
+tl.fromTo('#vsc4-img-4', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 34.8);
 tl.to('#sc4', { opacity: 0, duration: 0.7 }, 37.3);
 
 // Scene 5
@@ -537,7 +607,11 @@ tl.fromTo('#sc6 .cta-card-vert', { opacity: 0, scale: 0.88 }, { opacity: 1, scal
 tl.to('#sc6', { opacity: 0, duration: 0.6 }, 49.4);
 
 window.OPENER = { W: 1080, H: 1920, ready: true, DURATION, tl, seek: (t) => { tl.time(t); } };
-tl.play(0);
+if (!new URLSearchParams(window.location.search).has('clean')) {
+  tl.play(0);
+} else {
+  tl.pause(0);
+}
 </script>
 </body>
 </html>
